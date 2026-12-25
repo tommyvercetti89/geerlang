@@ -1,0 +1,4 @@
+word = "pong"
+fn play(n):
+    if n == 0: return "end"
+    return "{word} " + ping.play(n - 1)

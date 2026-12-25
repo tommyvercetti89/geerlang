@@ -1,0 +1,13 @@
+shapes starts
+store starts, shapes has 2 names
+main starts
+6 3 cm ["square", "circle"]
+{w: 4, h: 5, area: 20} 4
+2 {"a": 1, "b": 2} b
+3 3
+19 99
+[2, 4, 6] [3, 1]
+ping pong ping pong end
+{value: 2, next: {value: 1, next: none}} 2
+a b 
+caught: -1 cm is too small

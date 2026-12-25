@@ -1,0 +1,175 @@
+# numbers
+print(7 / 2, 6 / 2, 7 // 2, -7 // 2, -7 % 3, 2 ** 10, -2 ** 2, (-2) ** 2)
+print(1 + 2 * 3, (1 + 2) * 3, 10 - 4 - 3, 0.1 + 0.2, 1_000_000, 0xff)
+print(round(2.5), round(3.14159, 2), abs(-4), abs(-4.5), min(3, 1.5), max(2, 9))
+print(7.5 // 2, 7.5 % 2, 2 ** 0.5 > 1.41, 1e3)
+
+# a whole number variable that needs decimals later
+total = 0
+for n in [1, 2.5, 3]:
+    total += n
+print(total)
+half = 10
+half = half / 4
+print(half)
+
+# texts
+name = "Şeker"
+print("hi {name}, {len(name)} letters, first {name[0]}, last {name[-1]}, {name[1..2]}")
+print("sum {1 + 2} map {{ok}} nested {"in" + "side"}")
+print("ab" * 3, "a" + "b", 'single', "tab\tend")
+print(name.upper(), " x ".trim() + "|", "a,b,c".split(","), "banana".find("n"), "abc".reverse())
+print("""two
+lines {1}""")
+print("na" in "banana", "x" not in "banana", "Ada" < "Bob")
+print([1, 2, 3].join("-"), text.join(["a", "b"], ""), "one two".words(), "hello world".title())
+print("7".pad_left(3) + "|", "7".pad_right(3) + "|", text.fixed(2.5, 2), text.char(65), text.code("A"))
+
+# lists
+xs = [3, 1, 2]
+xs.append(5)
+append(xs, 4)
+print(xs, xs.sort(), xs.reverse(), len(xs), sum(xs), xs[-1], xs[1..3], xs[1..0])
+xs.insert(0, 9)
+xs.remove(1)
+gone = xs.remove_at(0)
+last = xs.pop()
+print(xs, gone, last, 2 in xs, 7 in xs, xs.find(2))
+xs[0] += 10
+print(xs, [0] * 3, [1] + [2, 3], [1, 2] == [1, 2], [1, 2] != [1, 3])
+grid = [[0] * 2, [0] * 2]
+grid[1][0] = 7
+print(grid)
+shared = xs
+shared.append(1)
+own = xs.copy()
+own.append(100)
+print(len(xs), len(own))
+
+# maps
+ages = {"Ada": 36, "Alan": 41}
+ages["Grace"] = 85
+ages["Ada"] += 1
+print(ages, ages["Alan"], "Ada" in ages, ages["Nobody"] or 0, ages.keys(), ages.values())
+ages.remove("Alan")
+for who, age in ages:
+    print(who, age)
+counts = {}
+for ch in "hello":
+    counts[ch] = (counts[ch] or 0) + 1
+print(counts, len(counts))
+
+# records
+user = {name: "Ada", age: 21}
+user.age += 1
+print(user, user.name, user == {name: "Ada", age: 22})
+people = [{name: "Zed", age: 30}, {age: 20, name: "Amy"}]
+
+fn by_age(p):
+    return p.age
+
+fn is_old(p):
+    return p.age > 25
+
+fn get_name(p):
+    return p.name
+
+print(people.sort(by_age).map(get_name), people.filter(is_old).map(get_name))
+
+# loops
+for i in 1..3:
+    write(i, " ")
+print()
+for i, x in ["a", "b"]:
+    write(i, x, " ")
+print()
+n = 0
+for n < 3:
+    n += 1
+print(n)
+for:
+    n += 1
+    if n == 7: break
+print(n)
+for a in 1..3:
+    for b in 1..3:
+        if b == 2:
+            break
+        write(a * b, " ")
+print()
+
+# conditions
+if n > 100:
+    print("big")
+else if n > 5:
+    print("middle")
+else:
+    print("small")
+print(1 < 2 < 3, 1 < 2 > 3, not true, true and false or true, 1 == 1.0, 3 in 1..5)
+
+# failures and or
+print(int("12") or 0, int("x") or -1, number("2.5") or 0, number("no") or 0, (1 / 0) or 9)
+print(int("x") or 2.5)
+
+fn risky(n):
+    if n > 2:
+        fail("too much: {n}")
+    return n
+
+print(risky(1) or 0, risky(3) or 0, error())
+file.delete("/nope/nope") or print("not deleted:", error())
+flags = {"a": true}
+print(flags["a"] or false, flags["b"] or true)
+
+# functions
+fn fact(n):
+    if n < 2:
+        return 1
+    return n * fact(n - 1)
+
+fn is_even(n):
+    if n == 0:
+        return true
+    return is_odd(n - 1)
+
+fn is_odd(n):
+    if n == 0:
+        return false
+    return is_even(n - 1)
+
+fn twice(f, x):
+    return f(f(x))
+
+fn add_one(x):
+    return x + 1
+
+fn same(x):
+    return x
+
+fn halve(n):
+    n = n / 2
+    return n
+
+fn maybe_half(n):
+    if n % 2 == 1:
+        return n / 2
+    return n
+
+fn empty():
+    return []
+
+fn hello():
+    print("hello from", name)
+
+print(fact(20), is_even(10), twice(add_one, 5), same("t"), same(1), same([1.5]), halve(5), maybe_half(4), maybe_half(5))
+a1 = empty()
+a1.append(1)
+a2 = empty()
+a2.append("x")
+print(a1, a2)
+hello()
+type = "go keyword as a name"
+func = 1
+range = [type, "{func}"]
+print(range)
+print(3.add_one(), [3, 4].len())

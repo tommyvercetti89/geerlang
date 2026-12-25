@@ -1,0 +1,32 @@
+# Reads a list of people as JSON, from the web or from a file, and writes a report.
+# geer run report.geer https://jsonplaceholder.typicode.com/users
+
+args = system.args()
+source = "https://jsonplaceholder.typicode.com/users"
+if len(args) > 0:
+    source = args[0]
+
+raw = ""
+if source.starts_with("http"):
+    raw = web.get(source)
+else:
+    raw = file.read(source)
+
+people = []
+cities = {}
+for person in json.parse(raw):
+    city = text(person.address.city) or "unknown"
+    people.append({name: text(person.name), city: city, mail: text(person.email).lower()})
+    cities[city] = (cities[city] or 0) + 1
+
+fn by_name(p):
+    return p.name
+
+print("{len(people)} people in {len(cities)} cities")
+print("-" * 40)
+for p in people.sort(by_name):
+    print(p.name.pad_right(26), p.city)
+
+file.write("report.json", json.text({date: time.date(), count: len(people), people: people}))
+print("-" * 40)
+print("Saved to report.json")

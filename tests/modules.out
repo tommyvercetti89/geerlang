@@ -1,0 +1,24 @@
+[["ad", "yaş"], ["Ada", "36"], ["Alan, T.", "41"]] Alan, T.
+[{"ad": "Ada", "yaş": "36"}, {"ad": "Alan", "yaş": "41"}] 77
+a,"b,c"
+1,"x""y"
+
+["1;2", "3;4"]
+[["x", "1"], ["y", "2"]] true
+["site/deep/a.txt", "site/index.html", "t.csv"] deep
+deep
+true exists
+still there
+true 2000 2d
+a%20b%26c%2F%C5%9F a b+ {"q": "a b", "n": "ş"}
+{"scheme": "https", "user": "", "host": "example.com", "port": "8080", "path": "/a", "query": "x=1", "fragment": "y"}
+https://x.com/s?a=1&q=geer%20dili&n=5 https://x.com/c?d=1
+5 4.5 4.5714 2.1381 7.6
+0.9979 {"a": 5, "b": 2, "r": 2, "c": 1, "d": 1}
+plain 5
+the quick
+brown fox
+jumps
+ad     yaş
+Şeker  3
+Ada    36

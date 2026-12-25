@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tatlı tatlı gülümseyen, gamzeli, dişli çark biçiminde açık mavi G harfi" width="520" height="520" viewBox="0 0 440 440">
+<mask id="gamze1" maskUnits="userSpaceOnUse" x="0" y="0" width="440" height="440">
+<rect width="440" height="440" fill="#FFFFFF"></rect>
+<path d="M116 236C165 264 255 268 312 244C352 228 395 204 440 168V200C395 232 350 256 300 264L270 267A17 17 0 0 0 270 301H304C288 332 255 346 215 346C156 346 116 300 116 236Z" fill="#000000" stroke="#000000" stroke-width="8" stroke-linejoin="round"></path>
+</mask>
+<circle cx="220" cy="220" r="170" fill="#0A1B33"></circle>
+<g fill="#6CCBFF" mask="url(#gamze1)">
+<circle cx="220" cy="220" r="172"></circle>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(22.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(67.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(112.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(157.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(202.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(247.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(292.5 220 220)"></rect>
+<rect x="188" y="12" width="64" height="70" rx="18" transform="rotate(337.5 220 220)"></rect>
+</g>
+<circle cx="162" cy="152" r="38" fill="#FFFFFF"></circle>
+<circle cx="162" cy="154" r="27" fill="#0A1B33"></circle>
+<circle cx="153" cy="143" r="10" fill="#FFFFFF"></circle>
+<circle cx="172" cy="165" r="5" fill="#FFFFFF"></circle>
+<circle cx="278" cy="152" r="38" fill="#FFFFFF"></circle>
+<circle cx="278" cy="154" r="27" fill="#0A1B33"></circle>
+<circle cx="269" cy="143" r="10" fill="#FFFFFF"></circle>
+<circle cx="288" cy="165" r="5" fill="#FFFFFF"></circle>
+<ellipse cx="90" cy="196" rx="20" ry="12" fill="#FF9DB8"></ellipse>
+<ellipse cx="350" cy="196" rx="20" ry="12" fill="#FF9DB8"></ellipse>
+</svg>

@@ -1,0 +1,30 @@
+{ok: true, items: [1, 2]} 0
+{"a": [1.5, 2]}
+[["deep"]] 0 {}
+{n: 3, list: [1, 10], inner: {x: 1.5}}
+{1: "a!", 2: "b"} a! true
+[6, 2, 3] [0, 5] true [0, 5]
+6 3 4
+yaş 21
+1 [1, 2]
+5 x none
+6 7 ? 2
+3
+{"a": [1, 2.5, "x", null, true], "b": {"c": "d"}} 1 d missing 0 true true
+1;2.5;x;null;true;2 5 true true ["a", "b"] 5
+[{"a": "q\"uote", "b": [true]}] {"k": 1}
+2 4 6 
+0h 1é 
+30
+{} 0
+[1, 2, 3, 4] 2.5 [0, 1, 2, 3, 9] ["a", "b"]
+11 2 12
+{low: 1, high: 4, mean: 2.5} {low: 1.5, high: 2.5, mean: 2}
+-4 -2 0.5 8 -5 512 true
+a\b "q" {x} {y} it"s nested 2
+1 1e+21 1e-07 123456789.125 100000000000000000000
+[1, 2] [[1, 2.5]] true
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad ş -2 2 true
+16 [] a [1.5, 2] true true
+36
+12 1

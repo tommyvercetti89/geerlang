@@ -1,0 +1,44 @@
+# Texts that grow keep room behind them. Two that start the same must not disturb each other.
+s = ""
+for i in 1..20000:
+    s += "x"
+print(s.len())
+a = "0123456789".split("")
+b = "-" * 200
+c = b + "!"
+b += "1"
+d = b
+b += "2"
+d += "3"
+print(b[-3..0] or b[199..201], d[199..201], c.len())
+r = {t: "y" * 150, m: {"a": "z" * 150}}
+r.t += "end"
+r.m["a"] += "END"
+print(r.t[149..152], r.m["a"][149..152])
+s = s + "a" + "b" + s[0..2]
+print(s.len(), s[19998..20004])
+data = bytes("")
+for i in 1..100000: data += bytes([i % 256])
+print(len(data))
+xs = (1..20000).map(fn(x): random(1, 1000000000))
+ys = xs.sort()
+zs = xs.sort(fn(x): -x)
+print(ys[0] <= ys[1], ys[0] == zs[-1])
+
+one = "=" * 120
+two = one
+half = one
+for i in 1..5:
+    one += "a"
+    two += "b"
+    half = one
+    half += "!"
+print(one[118..124], two[118..124], half[118..125])
+keep = []
+line = "." * 110
+for i in 1..4:
+    line += "{i}"
+    keep.append(line)
+print(keep.map(fn(k): k[109..k.len() - 1]))
+line = line + line + "z"
+print(line.len(), line[-1], line[113..114])

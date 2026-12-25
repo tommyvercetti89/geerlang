@@ -1,0 +1,26 @@
+# Shows who a web server says it is, and how long its certificate still lasts.
+# Everything about certificates comes from Go's own library, with go. in front.
+
+args = system.args()
+host = "example.com"
+port = "443"
+if len(args) > 0: host = args[0]
+if len(args) > 1: port = args[1]
+
+conn = go.tls.Dial("tcp", "{host}:{port}", none)
+state = conn.ConnectionState()
+print(color.bold(host), go.tls.VersionName(state.Version), go.tls.CipherSuiteName(state.CipherSuite))
+
+for cert in state.PeerCertificates:
+    days = go.time.Until(cert.NotAfter).Hours() // 24
+    left = color.green("{days} days left")
+    if days < 30:
+        left = color.red("{days} days left")
+    print()
+    print("name   ", cert.Subject)
+    print("issuer ", cert.Issuer)
+    print("until  ", cert.NotAfter.Format("2006-01-02"), left)
+    print("sha256 ", go.sha256.Sum256(cert.Raw).hex())
+    if len(cert.DNSNames) > 0:
+        print("covers ", cert.DNSNames.join(", "))
+conn.Close()

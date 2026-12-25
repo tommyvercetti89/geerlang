@@ -1,0 +1,34 @@
+# A small website: a wall of notes that visitors write on. Notes are kept in notes.json.
+# geer run notes.geer        then open http://localhost:8080
+
+notes = []
+if file.exists("notes.json"):
+    for note in json.parse(file.read("notes.json")):
+        notes.append(text(note))
+
+fn home():
+    list = ""
+    for note in notes:
+        list += "<li>{web.escape(note)}</li>"
+    return web.html("""<!doctype html>
+<meta charset="utf-8"><title>Notes</title>
+<h1>Notes</h1>
+<form method="post" action="/add"><input name="note" autofocus><button>Add</button></form>
+<ul>{list}</ul>""")
+
+fn answer(request):
+    path = request.path()
+    if path == "/":
+        return home()
+    if path == "/add" and request.method() == "POST":
+        note = (request.form("note") or "").trim()
+        if note != "" and len(note) <= 200:
+            notes.append(note)
+            file.write("notes.json", json.text(notes))
+        return web.redirect("/")
+    if path == "/notes.json":
+        return web.json(notes)
+    return web.reply(404, "There is nothing at this address.")
+
+print("Open http://localhost:8080")
+web.serve(8080, answer)

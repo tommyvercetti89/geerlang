@@ -1,0 +1,14 @@
+print("shapes starts")
+unit = "cm"
+names = ["square", "circle"]
+limit = 99
+
+fn area(w, h): return w * h
+fn make(w, h): return {w: w, h: h, area: area(w, h)}
+fn double(x): return x * 2
+fn negative(x): return -x
+
+fn check(n):
+    if n < 0:
+        fail("{n} {unit} is too small")
+    return "fine"

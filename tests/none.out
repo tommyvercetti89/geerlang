@@ -1,0 +1,28 @@
+none true
+5 true 6 5
+7 true
+none
+2.5 5
+41 {name: "Alan", age: 41}
+none guest
+-1 this is none, so there is nothing to use.
+none 12 9 true
+4 3 2 1 
+2 {value: 4, next: {value: 3, next: {value: 2, next: {value: 1, next: none}}}}
+4 0
+[1, 3, 4, 5, 8, 9] 3 4 true
+4 2 {name: "top", inside: [{name: "docs", inside: [{name: "old", inside: []}]}, {name: "music", inside: []}]}
+{name: "a", friend: {name: "b", friend: {...}}} a
+a twin true
+[none, none, 3, none] 33 true 2 4
+[none, 2.5, 1]
+{"a": none, "b": 1} true 1 5 6
+{id: 1, note: "hello"} note is hello HELLO true 5
+{"a": null, "b": [1, null]} true false
+9
+true
+false false true
+hi none true true
+second
+a 2 3 [3]
+1a 1b 2a 2b 3

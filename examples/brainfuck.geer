@@ -1,0 +1,51 @@
+# A Brainfuck interpreter. Brainfuck is Turing complete,
+# so a language that can run it is Turing complete too.
+
+fn match_brackets(code):
+    pairs = {}
+    open = []
+    for i, c in code:
+        if c == "[":
+            open.append(i)
+        else if c == "]":
+            start = open.pop() or fail("] without [ at {i}")
+            pairs[start] = i
+            pairs[i] = start
+    if len(open) > 0:
+        fail("[ without ]")
+    return pairs
+
+fn run(source):
+    code = source.chars()
+    pairs = match_brackets(code)
+    tape = [0]
+    spot = 0
+    at = 0
+    out = []
+    for at < len(code):
+        c = code[at]
+        if c == ">":
+            spot += 1
+            if spot == len(tape):
+                tape.append(0)
+        else if c == "<":
+            spot -= 1
+        else if c == "+":
+            tape[spot] = (tape[spot] + 1) % 256
+        else if c == "-":
+            tape[spot] = (tape[spot] - 1) % 256
+        else if c == ".":
+            out.append(text.char(tape[spot]))
+        else if c == "[" and tape[spot] == 0:
+            at = pairs[at]
+        else if c == "]" and tape[spot] != 0:
+            at = pairs[at]
+        at += 1
+    return out.join("")
+
+hello = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+."
+print(run(hello))
+
+# 0, 1, 4, 9 ... 10000: loops inside loops
+squares = "++++[>+++++<-]>[<+++++>-]+<+[>[>+>+<<-]++>>[<<+>>-]>>>[-]++>[-]+>>>+[[-]++++++>>>]<<<[[<++++++++<++>>-]+<.<[>----<-]<]<<[>>>>>[>>>[-]+++++++++<[>-<-]+++++++++>[-[<->-]+[<<<]]<[>+<-]>]<<-]<<-]"
+print(run(squares).split("\n").len())

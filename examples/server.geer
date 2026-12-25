@@ -1,0 +1,45 @@
+# A small web server, built on plain sockets.
+# geer run server.geer        then open http://localhost:8080
+# It answers one visitor at a time.
+
+port = 8080
+args = system.args()
+if len(args) > 0:
+    port = int(args[0])
+visits = {}
+
+fn answer(status, kind, body):
+    data = bytes(body)
+    head = "HTTP/1.1 {status}\r\nContent-Type: {kind}; charset=utf-8\r\nContent-Length: {len(data)}\r\nConnection: close\r\n\r\n"
+    return bytes(head) + data
+
+fn page(path):
+    if path == "/":
+        return answer("200 OK", "text/html", "<h1>Hello from Geer</h1><p>Try <a href='/time'>/time</a> or <a href='/visits'>/visits</a></p>")
+    if path == "/time":
+        return answer("200 OK", "application/json", json.text({date: time.date(), clock: time.clock()}))
+    if path == "/visits":
+        return answer("200 OK", "application/json", json.text(visits))
+    return answer("404 Not Found", "text/plain", "There is nothing at this address.")
+
+# Reads "GET /time HTTP/1.1" and the lines below it. Gives the path back.
+fn read_request(client):
+    parts = client.read_line().split(" ")
+    for client.read_line() != "":
+        continue
+    if len(parts) < 2 or parts[0] != "GET":
+        fail("not a GET request")
+    return parts[1]
+
+fn serve(client):
+    client.timeout(5)
+    path = read_request(client)
+    visits[path] = (visits[path] or 0) + 1
+    client.send(page(path))
+    print(time.clock(), client.address(), path)
+
+server = net.listen(port)
+print("Listening on http://localhost:{server.port()}")
+for client in server:
+    serve(client) or print(time.clock(), "skipped a visitor: {error()}")
+    client.close()

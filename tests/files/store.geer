@@ -1,0 +1,18 @@
+print("store starts, shapes has {len(shapes.names)} names")
+items = {}
+start = 10
+for i in 1..2: start += i
+
+fn add(key, value):
+    items[key] = value
+
+fn size(): return len(items)
+fn shape_count(): return len(shapes.names)
+fn limit(): return shapes.limit
+
+fn biggest():
+    best = none
+    for key, value in items:
+        if best == none or value > items[best]:
+            best = key
+    return best

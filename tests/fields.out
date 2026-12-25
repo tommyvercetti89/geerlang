@@ -1,0 +1,10 @@
+Ada has no boss, 10
+Alan works for ADA, 12.5
+Grace works for ADA, 11
+Zed has no boss, 9.5
+{x: 1.5, y: 0.5}
+{name: "Ada", age: none} 1
+[{name: "b", note: none, count: 0}, {name: "a", note: "text", count: 0}]
+{name: "a", note: "text", count: 2.5} {name: "b", note: none, count: 0}
+text none
+{"x": {age: none}, "y": {age: 5}}

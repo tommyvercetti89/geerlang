@@ -1,0 +1,18 @@
+stored = crypto.hash_password("correct horse")
+print(stored.starts_with("pbkdf2-sha256$600000$"), len(stored) > 80, "horse" in stored)
+print(crypto.check_password("correct horse", stored), crypto.check_password("Correct horse", stored), stored == crypto.hash_password("correct horse"))
+[1].map(fn(x): text(crypto.check_password("a", "junk"))) or print(error())
+secret = crypto.encrypt("gizli not", "parola")
+print(len(secret), text(crypto.decrypt(secret, "parola")), crypto.encrypt(bytes([1, 2]), "k").len())
+print(crypto.decrypt(secret, "yanlış") or bytes("-"), error())
+changed = secret.list()
+changed[40] = changed[40] ^ 1
+print(crypto.decrypt(bytes(changed), "parola") or bytes("-"), error())
+print(crypto.decrypt(bytes("hello"), "x") or bytes("-"), error())
+
+print(time.add_days("2026-12-23", 9), time.add_days("2024-03-01", -1), time.days_between("2026-12-23", "2027-01-01"), time.days_between("2026-03-01", "2026-02-01"))
+print(time.weekday("2026-12-23"), time.weekday("2026-12-27"), time.add_days("2026-13-01", 1) or error())
+when = time.parse("2026-12-23 14:05")
+print(time.format(when, "DD.MM.YYYY hh:mm:ss"), time.format(when + 90, "hh:mm:ss"), time.format(time.parse("2026-01-02T03:04:05"), "YYYY/MM/DD-hh"))
+print(time.format(time.now(), "YYYY-MM-DD") == time.date(), time.parse("soon") or -1)
+print([3, 1, 3, 2, 1].unique(), ["a", "a"].unique(), [[1], [1], [2]].unique(), [{a: 1}, {a: 1}].unique(), [1, 1.0, 2.5].unique())

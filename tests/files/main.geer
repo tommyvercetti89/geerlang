@@ -1,0 +1,22 @@
+# main uses shapes and store; store uses shapes; pingpong and pong use each other
+print("main starts")
+limit = 3
+print(shapes.area(2, 3), shapes.area(1.5, 2), shapes.unit, shapes.names)
+box = shapes.make(4, 5)
+print(box, box.w)
+store.add("a", 1)
+store.add("b", 2)
+print(store.size(), store.items, store.biggest())
+shapes.names.append("circle")
+print(store.shape_count(), len(shapes.names))
+
+fn limit_twice(): return limit * 2 + store.start
+
+print(limit_twice(), store.limit())
+print([1, 2, 3].map(shapes.double), [3, 1].sort(shapes.negative))
+print(ping.play(4))
+tree = nodes.push(nodes.push(none, 1), 2)
+print(tree, nodes.length(tree))
+for item in store.items: write(item, " ")
+print()
+print(shapes.check(-1) or "caught: {error()}")

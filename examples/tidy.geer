@@ -1,0 +1,54 @@
+# Sorts the files of a folder into subfolders by type.
+# geer run tidy.geer Downloads
+
+groups = {
+    "Pictures": ["jpg", "jpeg", "png", "gif", "webp", "svg", "heic"],
+    "Documents": ["pdf", "docx", "doc", "txt", "md", "xlsx", "pptx", "csv"],
+    "Music": ["mp3", "wav", "flac", "m4a"],
+    "Videos": ["mp4", "mkv", "mov", "avi", "webm"],
+    "Archives": ["zip", "7z", "rar", "gz", "tar"],
+    "Code": ["py", "go", "geer", "js", "html", "css", "json"],
+}
+
+fn group_of(path):
+    kind = file.kind(path)
+    for name, kinds in groups:
+        if kind in kinds:
+            return name
+    return "Other"
+
+args = system.args()
+if len(args) == 0:
+    print("Which folder? Like this: geer run tidy.geer Downloads")
+    exit()
+
+folder = args[0]
+plan = []
+for name in file.list(folder):
+    path = file.join(folder, name)
+    if not file.is_folder(path) and not name.starts_with("."):
+        plan.append({name: name, from: path, group: group_of(path)})
+
+if len(plan) == 0:
+    print("Nothing to tidy in {folder}.")
+    exit()
+
+for item in plan:
+    print(item.group.pad_right(12), item.name)
+
+answer = input("Move these {len(plan)} files? (yes/no) ")
+if answer.trim().lower() != "yes":
+    print("Nothing was moved.")
+    exit()
+
+moved = 0
+for item in plan:
+    target = file.join(folder, item.group)
+    place = file.join(target, item.name)
+    file.make_folder(target)
+    if file.exists(place):
+        print("Skipped {item.name}, there is already one in {item.group}.")
+    else:
+        file.move(item.from, place)
+        moved += 1
+print("Done. Moved {moved} files.")

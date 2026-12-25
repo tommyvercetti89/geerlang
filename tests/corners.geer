@@ -1,0 +1,155 @@
+# odd but valid programs
+fn nothing(): return
+fn pick_one(flag):
+    if flag:
+        return {ok: true, items: [1, 2]}
+    else:
+        return {items: [], ok: false}
+
+nothing()
+print(pick_one(true), pick_one(false).items.len())
+
+# inference through empty containers
+table = {}
+table["a"] = []
+table["a"].append(1.5)
+table["a"].append(2)
+print(table)
+nested = []
+nested.append([])
+nested[0].append("deep")
+print(nested, len([]), {})
+
+# compound targets
+box = {n: 1, list: [1, 2], inner: {x: 1.0}}
+box.n += 2
+box.list[1] *= 5
+box.inner.x = 3
+box.inner.x /= 2
+print(box)
+m = {1: "a"}
+m[2] = "b"
+m[1] += "!"
+print(m, m[1], 2 in m)
+
+fn side(log, i):
+    log.append(i)
+    return i
+
+log = []
+ys = [1, 2, 3]
+ys[side(log, 0)] += 5
+print(ys, log, 0 < side(log, 5) < 10, log)
+
+# shadowing, unicode and names from Go
+sum = 0
+len = 3
+for sum_part in 1..3:
+    sum += sum_part
+print(sum, len, len("four"))
+yaş = 21
+print("yaş {yaş}")
+map = {"k": 1}
+print(map["k"], [1, 2].map(same))
+
+fn same(x): return x
+
+fn first(xs):
+    for x in xs:
+        return x
+    return fail("empty")
+
+print(first([5, 6]), first("xyz"), first([]) or "none")
+
+# or in many shapes
+print((int("5") or 0) + 1, [1, 2][9] or 7, "ab"[5] or "?", {"a": 1.5}["b"] or 2)
+v = int("q") or int("w") or 3
+print(v)
+data = json.parse("""{{"a": [1, 2.5, "x", null, true], "b": {{"c": "d"}}}}""")
+print(data, data.a[0], data["b"]["c"], data.a[9] or "missing", data.zzz or 0, data.b.c == "d", data.a[0] == 1)
+for item in data.a:
+    write(item, ";")
+print(int(data.a[0]) + 1, number(data.a[1]) * 2, bool(data.a[4]), "b" in data, data.keys(), len(data.a))
+print(json.text([{a: "q\"uote", b: [true]}]), json.text({"k": 1.0}))
+
+# loops that end in special ways
+for i in 5..1:
+    print("never")
+for i in 1..10:
+    if i % 2 == 0:
+        if i > 6: break
+        write(i, " ")
+print()
+for i, ch in "hé":
+    write(i, ch, " ")
+print()
+found = -1
+for:
+    found += 1
+    if found > 2:
+        done = found * 10
+        break
+print(done)
+stock = {"a": 1, "b": 2}
+for key in stock:
+    stock.remove(key)
+print(stock, len(stock))
+
+# recursion with lists and results decided late
+fn walk(n):
+    if n == 0:
+        return []
+    rest = walk(n - 1)
+    rest.append(n)
+    return rest
+
+fn depth(n):
+    if n > 0:
+        return depth(n - 1) + 0.5
+    return 0
+
+fn quick(xs):
+    if len(xs) < 2:
+        return xs
+    head = xs[0]
+    low = []
+    high = []
+    for x in xs[1..len(xs) - 1]:
+        if x < head:
+            low.append(x)
+        else:
+            high.append(x)
+    return quick(low) + [head] + quick(high)
+
+print(walk(4), depth(5), quick([3, 1, 2, 9, 0]), quick(["b", "a"]))
+
+fn compose(f, g, x): return f(g(x))
+fn inc(x): return x + 1
+fn dbl(x): return x * 2
+f = inc
+print(compose(inc, dbl, 5), f(1), 5.inc().dbl())
+
+fn stats(xs):
+    return {low: min(xs), high: max(xs), mean: sum_of(xs) / len(xs)}
+
+fn sum_of(xs):
+    t = 0
+    for x in xs: t += x
+    return t
+
+print(stats([1, 2, 3, 4]), stats([1.5, 2.5]))
+print(-7 // 2, 7 % -3, -7.5 % 2, 5 - -3, - 5, 2 ** 3 ** 2, not 1 > 2 and true)
+print("a\\b \"q\" \{x} {{y}}", 'it"s', "{"nested {1 + 1}"}")
+print(1.0, 1e21, 1e-7, 123456789.125, 100000000000000000000.0)
+print([1.0, 2], [[1, 2.5]], {a: 1, b: "x"} == {b: "x", a: 1})
+print(crypto.sha256("abc"), crypto.from_base64(crypto.base64("ş")), math.floor(-1.5), math.ceil(1.2), math.pi > 3)
+print(len(crypto.token(8)), system.args(), min(["b", "a"]), sort([2, 1.5]), "b" in ["a", "b"], [1, 2] in [[1, 2]])
+total = 0
+for a in 1..3: for b in 1..3: total += a * b
+print(total)
+
+fn climb(n):
+    if n > 9: return 1 + climb(n - 1)
+    if n > 5: return 2.5 + climb(n - 1)
+    return 1
+print(climb(10), climb(1))

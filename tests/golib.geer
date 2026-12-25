@@ -1,0 +1,140 @@
+# Everything here comes straight from Go's own library.
+# errors and or
+n = go.strconv.Atoi("12x") or -1
+print(n)
+print(go.strconv.Atoi("77") + 1)
+content = go.os.ReadFile("nope.txt") or bytes("empty")
+print(text(content))
+# nil
+pem = go.pem.Decode("nothing")
+print(pem.p == none, pem)
+r = go.regexp.Compile("a(b+)") 
+print(r.FindStringSubmatch("xabbby"), r.FindStringSubmatch("zz"))
+# reader from text, last line without line break
+b = go.bufio.NewReader("one\ntwo")
+print(b.ReadString("\n"), b.ReadString("\n"), b.ReadString("\n") or "END")
+s = go.bufio.NewScanner("a b c")
+s.Split(go.bufio.ScanWords)
+for s.Scan():
+    write(s.Text(), "|")
+print()
+# csv
+rows = go.csv.NewReader("a,b\n1,\"x,y\"").ReadAll()
+print(rows, rows[1][1])
+out = go.strings.Builder()
+w = go.csv.NewWriter(out)
+w.Write(["1", "a b", "c,d"])
+w.Flush()
+print(out.String())
+# callbacks
+print(go.strings.Map(fn(c): c + 1, "HAL"))
+print(go.strings.FieldsFunc("a1b2c", fn(c): c >= 48 and c <= 57))
+fn big(a, b): return len(b) - len(a)
+words = ["a", "ccc", "bb"]
+go.slices.SortFunc(words, big)
+print(words)
+print(go.strings.ContainsRune("abc", "b"), go.unicode.IsUpper("A"))
+# maps and named maps
+q = go.url.Values({"q": ["geer"], "a": ["1", "2"]})
+print(q.Encode(), q.Get("q"))
+for k, v in q:
+    print(k, v)
+u = go.url.Parse("https://ada:pw@example.com:8080/a/b?x=1#frag")
+print(u.Host, u.Port(), u.Path, u.Fragment, u.User.Username(), u.User.Password() or "-", u)
+u.Path = "/new"
+print(u.String(), u.Query().Get("x"))
+# fields
+p = go.image.Point({X: 3, Y: 4})
+print(p.X, p, p.Add(go.image.Pt(1, 1)), p == go.image.Pt(3, 4))
+# big numbers
+x = go.big.NewInt(2)
+y = x.Exp(x, go.big.NewInt(200), none)
+print(y)
+z = go.big.Int()
+z.SetString("123456789012345678901234567890", 10)
+print(z, go.big.NewInt(0).SetString("zz", 10) == none)
+print(go.fmt.Sprintf("%05d|%-6s|%.2f|%v|%x", 42, "ab", 3.14159, [1, 2], "hi"))
+print(text(go.json.Marshal({name: "Ada", tags: ["x"], none_: none, m: {"k": 1.5}})))
+h = go.sha256.New()
+h.Write("abc")
+print(h.Sum(none).hex())
+m = go.hmac.New(go.sha256.New, "key")
+m.Write("msg")
+print(m.Sum(none).hex())
+t = go.time.Date(2026, 12, 25, 10, 30, 0, 0, go.time.UTC)
+print(t, t.Year(), t.Month(), t.Weekday(), t.Format("02.01.2006"), t.AddDate(0, 0, 7).Format(go.time.DateOnly))
+print(t.Month() == 12, t.Month() == go.time.December, t.Date())
+print(t == t.Add(0), t.Sub(t.Add(-90 * go.time.Minute)))
+print(go.math.Modf(3.75), go.math.Sincos(0.0))
+print(go.strings.Repeat("ab", 3), go.strings.ToUpper("abc"))
+cut = go.strings.Cut("name=Ada", "=")
+print(cut)
+print(cut.before, cut.found)
+print(go.strings.CutPrefix("abc", "x") == none, go.strings.CutPrefix("abc", "a") or "-")
+print(go.math.MaxInt64, go.math.Pi, go.math.bits.OnesCount(255))
+print(2 * go.time.Second, go.time.Second)
+d = go.time.Duration(1500000000)
+print(d, d.Seconds(), d == 1500 * go.time.Millisecond)
+sb = go.strings.Builder()
+for i in 1..3:
+    sb.WriteString("x{i}")
+print(sb.String(), sb.Len())
+print(go.sha256.Sum256("abc").hex())
+print(go.hex.EncodeToString("abc"))
+xs = [3, 1, 2]
+go.slices.Sort(xs)
+print(xs, go.slices.Max(xs), go.slices.Contains(xs, 2))
+
+# equality and order of times and big numbers
+a = go.big.NewInt(5)
+print(a == go.big.NewInt(5), a < go.big.NewInt(7), a in [go.big.NewInt(5)], [a] == [go.big.NewInt(5)])
+print(t < t.Add(5), max(go.time.Second, 5), [go.time.Minute, go.time.Second].sort())
+# none and Go values
+huge = none
+print(huge == none)
+if len(xs) > 0: huge = go.big.NewInt(9)
+print(huge, huge == none, huge.Sqrt(huge))
+# a function in a field, and errors as values
+pair = go.context.WithCancel(go.context.Background())
+print(pair.ctx.Err())
+pair.cancel()
+print(pair.ctx.Err() or "-")
+# failures inside a function that Go calls
+box = file.temp_folder()
+file.write(file.join(box, "one.txt"), "1")
+file.write(file.join(box, "two.txt"), "22")
+seen = []
+fn look(path, entry, trouble):
+    if not entry.IsDir(): seen.append("{entry.Name()} {entry.Info().Size()} {trouble}")
+go.filepath.WalkDir(box, look)
+print(seen)
+go.filepath.WalkDir(box, fn(path, entry, trouble): fail("enough")) or print("stopped:", error())
+print(go.strings.Repeat("a", -1) or error())
+# reading and writing files
+f = go.os.Open(file.join(box, "two.txt"))
+print(f.Read(1), f.Read(10), text(f.Read(5) or bytes("end")))
+f.Close()
+f.Close() or print(error().ends_with("file already closed"))
+print(go.os.ReadDir(box).map(fn(e): e.Name()), go.filepath.Join([box, "a", "b"]) == go.filepath.Join(box, "a", "b"))
+go.os.RemoveAll(box)
+print(file.exists(box))
+# ciphers write into bytes, here they give them back
+key = bytes("0123456789abcdef")
+block = go.aes.NewCipher(key)
+hidden = block.Encrypt(key)
+print(hidden.hex(), block.Decrypt(hidden) == key)
+stream = go.cipher.NewCTR(block, key)
+print(stream.XORKeyStream("secret").len())
+seal = go.cipher.NewGCM(block)
+closed = seal.Seal(none, key[0..11], "hello", none)
+print(text(seal.Open(none, key[0..11], closed, none)), seal.Open(none, key[0..11], hidden, none) or bytes("no"))
+# lists that Go would change keep their old form
+ys = [5, 6, 7, 8]
+print(go.slices.Delete(ys, 0, 2), ys, go.slices.Insert(ys, 1, 9), ys.len())
+go.slices.Reverse(ys)
+print(ys, go.sort.SearchInts([1, 3, 5], 3))
+# templates take records, lists and maps
+page = go.html.template.New("p").Parse("<b>{{{{.name}}}}</b>{{{{range .tags}}}}[{{{{.}}}}]{{{{end}}}}")
+result = go.strings.Builder()
+page.Execute(result, {name: "<Ada>", tags: ["x", "y"]})
+print(result.String())

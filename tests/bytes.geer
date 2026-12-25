@@ -1,0 +1,78 @@
+# bits
+a = 0b1100
+b = 0b1010
+print(a & b, a | b, a ^ b, ~a, a << 2, a >> 2, -8 >> 1)
+print(1 | 2 ^ 3 & 4, 1 + 1 << 2, 6 & 3 == 2, (0xff & ~0x0f).hex(), 5.binary(), 255.hex())
+a &= 0b0100
+a |= 1
+a ^= 3
+a <<= 4
+a >>= 1
+print(a, int("ff", 16), int("0x1F", 16), int("1010", 2), int("zz", 36), int("9", 8) or -1)
+flags = 0
+for bit in [0, 3, 5]:
+    flags |= 1 << bit
+print(flags, flags.binary(), (flags >> 3) & 1 == 1)
+print((1 << 63) or -1)
+
+# bytes
+data = bytes("Hi ş!")
+print(data, len(data), data[0], data[-1], data[0..1], text(data), type_of(data))
+print(bytes([72, 105]) == bytes("Hi"), bytes([1, 2]) + bytes([3]), bytes([0]) * 4, bytes([300]) or bytes("-"))
+print(data.hex(), bytes.from_hex("48 69"), data.base64(), text(bytes.from_base64("SGk=")))
+for i, n in bytes("az"): write(i, ":", n, " ")
+print()
+print(72 in data, 0 in data, bytes("Hi") in data, data.find(bytes("ş")), data.starts_with(bytes("Hi")))
+print(bytes.pack(258, 2), bytes.pack_little(258, 4), bytes.pack(258, 2).unpack(), bytes.pack_little(258, 4).unpack_little())
+print(bytes.pack(256, 1) or bytes("x"), text(bytes([255])) or "not text")
+list = data.list()
+list[0] = 104
+print(text(bytes(list)), bytes.join([bytes("a"), bytes("b")]), {"raw": bytes("a")}, json.text([bytes("az")]))
+print(bytes("The quick brown fox\n").dump())
+seen = {}
+seen[bytes("k")] = 1
+print(seen[bytes("k")], bytes("a") < bytes("b"))
+
+# a binary file: a tiny BMP picture, written and read back
+fn little(n, size): return bytes.pack_little(n, size)
+
+fn picture(width, height, red, green, blue):
+    row = bytes([blue, green, red]) * width
+    pad = bytes([0]) * ((4 - len(row) % 4) % 4)
+    body = (row + pad) * height
+    head = bytes("BM") + little(54 + len(body), 4) + little(0, 4) + little(54, 4)
+    info = little(40, 4) + little(width, 4) + little(height, 4) + little(1, 2) + little(24, 2) + bytes([0]) * 24
+    return head + info + body
+
+file.write("test_picture.bmp", picture(3, 2, 255, 128, 0))
+file.append("test_picture.bmp", bytes([7]))
+back = file.read_bytes("test_picture.bmp")
+file.delete("test_picture.bmp")
+print(len(back), text(back[0..1]), back[18..21].unpack_little(), back[54..56], back[-1])
+
+# hashes and a xor cipher
+print(crypto.sha256(bytes("abc")) == crypto.sha256("abc"), len(crypto.random_bytes(16)), crypto.md5(bytes([])))
+
+fn xor(data, key):
+    out = []
+    for i, n in data:
+        out.append(n ^ key[i % len(key)])
+    return bytes(out)
+
+secret = xor(bytes("attack at dawn"), bytes("geer"))
+print(secret.hex(), text(xor(secret, bytes("geer"))))
+
+fn crc32(data):
+    crc = 0xffffffff
+    for n in data:
+        crc ^= n
+        for step in 1..8:
+            if crc & 1 == 1:
+                crc = (crc >> 1) ^ 0xedb88320
+            else:
+                crc >>= 1
+    return crc ^ 0xffffffff
+
+print(crc32(bytes("123456789")).hex())
+
+fn type_of(x): return "{x}".len()

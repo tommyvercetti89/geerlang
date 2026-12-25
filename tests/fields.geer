@@ -1,0 +1,35 @@
+staff = [{name: "Ada", boss: none, pay: 10}, {name: "Alan", boss: "Ada", pay: 12.5}]
+staff.append({name: "Grace", boss: "Ada", pay: 11})
+staff.append({name: "Zed", boss: none, pay: 9.5})
+for p in staff:
+    if p.boss == none:
+        print("{p.name} has no boss, {p.pay}")
+        continue
+    print("{p.name} works for {p.boss.upper()}, {p.pay}")
+
+spot = {x: 0, y: 0}
+spot.x = 1.5
+spot.y += 0.5
+print(spot)
+user = {name: "Ada", age: 36}
+user.age = none
+print(user, user.age or 1)
+
+fn make(name, note): return {name: name, note: note, count: 0}
+
+a = make("a", "text")
+b = make("b", none)
+both = [b, a]
+print(both)
+a.count = 2.5
+print(a, b)
+
+fn first_with(items, name):
+    for i in items:
+        if i.name == name: return i
+    return {name: "?", note: none, count: 1}
+
+print(first_with(both, "a").note, first_with(both, "zz").note)
+people = {"x": {age: none}}
+people["y"] = {age: 5}
+print(people)

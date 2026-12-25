@@ -1,0 +1,75 @@
+# both ends of a TCP connection in one program
+server = net.listen(0)
+client = net.connect("127.0.0.1", server.port())
+visitor = server.accept()
+
+client.send("hello\r\nsecond line\nrest")
+print(visitor.read_line(), visitor.read_line(), text(visitor.read()))
+visitor.send(bytes([1, 2, 3, 250]))
+print(client.read(2), client.read())
+print(visitor.address().starts_with("127.0.0.1:"), client.address() == "127.0.0.1:{server.port()}")
+
+# a message with its length in front, as many protocols do
+fn send(socket, message):
+    body = bytes(message)
+    socket.send(bytes.pack(len(body), 4) + body)
+
+fn receive(socket):
+    size = socket.read(4).unpack()
+    return text(socket.read(size))
+
+send(client, "merhaba dünya")
+send(client, "")
+print(receive(visitor), receive(visitor) == "")
+
+client.timeout(0.05)
+print(client.read() or bytes("-"), error())
+client.send("bye")
+client.close()
+print(text(visitor.read_all()), len(visitor.read()), visitor.read_line() or error())
+client.send("x") or print(error())
+visitor.close()
+
+# many visitors, one after another
+for i in 1..3:
+    c = net.connect("127.0.0.1", server.port())
+    c.send("visitor {i}\n")
+    c.close()
+for i, guest in server:
+    print(i, guest.read_line())
+    guest.close()
+    if i == 2: break
+port = server.port()
+server.close()
+net.connect("127.0.0.1", port) or print("refused:", error().ends_with("Nothing is listening on that port."))
+net.connect("127.0.0.1", 99999) or print(error())
+
+# UDP
+listener = net.udp(0)
+sender = net.udp()
+sender.send("127.0.0.1", listener.port(), "ping")
+print(text(listener.read()), listener.sender(), listener.sender_port() == sender.port())
+listener.reply(bytes("pong"))
+print(text(sender.read()))
+sender.timeout(0.05)
+sender.read() or print(error())
+listener.close()
+sender.close()
+
+# a connection in lists, records and functions
+fn open_all(count, port):
+    out = []
+    for i in 1..count:
+        out.append({id: i, line: net.connect("127.0.0.1", port)})
+    return out
+
+again = net.listen("127.0.0.1", 0)
+lines = open_all(2, again.port())
+lines[1].line.send("from two")
+lines[1].line.close()
+first = again.accept()
+second = again.accept()
+print(text(second.read_all()), lines[0].id, lines[0].line == lines[0].line)
+maybe_line = none
+maybe_line = first
+maybe_line.close()

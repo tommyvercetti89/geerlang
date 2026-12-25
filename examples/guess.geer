@@ -1,0 +1,15 @@
+# A number guessing game.
+secret = random(1, 100)
+tries = 0
+
+print("I picked a number from 1 to 100.")
+for:
+    guess = number(input("Guess: ")) or 0
+    tries += 1
+    if guess == secret:
+        print("You got it in {tries} tries.")
+        break
+    else if guess < secret:
+        print("{guess} is too low")
+    else:
+        print("{guess} is too high")

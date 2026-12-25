@@ -1,0 +1,8 @@
+/geer
+/geer.exe
+/dist/
+# examples/notes.geer keeps its notes here
+notes.json
+# what the examples and people build
+*.exe
+.env

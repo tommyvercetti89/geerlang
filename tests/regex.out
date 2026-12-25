@@ -1,0 +1,9 @@
+true 10.0.0.7 none
+["2026", "12", "23", "10"] []
+["2026-12-23", "ERROR", "ada"] ada ["none here"]
+a<1>b<22> ["a", "b", "c"] 1\.5
+C:\new\{x} it"s  2 two
+lines \d
+I can't read the pattern (: missing closing ): `(`
+false
+5 5

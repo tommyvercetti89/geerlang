@@ -1,0 +1,23 @@
+people = [{name: "Zed", age: 30}, {name: "Amy", age: 20}, {name: "Bo", age: 25}]
+names = people
+    .filter(fn(p): p.age > 20)
+
+    # youngest first
+    .sort(fn(p): p.age)
+    .map(fn(p): p.name)
+print(names)
+
+fn shout(text):
+    if text != "":
+        loud = text
+            .trim()
+            .upper()
+        return loud
+    return text
+        .title()
+print(shout(" hi "), shout(""))
+total = people
+.map(fn(p): p.age)
+.sum()
+print(total)
+print("done")

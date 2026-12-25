@@ -1,0 +1,4 @@
+fn push(list, value): return {value: value, next: list}
+fn length(list):
+    if list == none: return 0
+    return 1 + length(list.next)
