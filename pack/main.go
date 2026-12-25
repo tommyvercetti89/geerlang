@@ -250,7 +250,7 @@ func add_headers(root, dir, file string, wanted map[string]bool) error {
 
 // pack_reading adds what a person wants to read or try.
 func pack_reading(home string) error {
-	for from, to := range map[string]string{"docs/*.md": "docs", "REHBER.md": "docs", "CHANGELOG.md": "docs", "examples/*.geer": "examples"} {
+	for from, to := range map[string]string{"docs/*.md": "docs", "REHBER.md": "docs", "CHANGELOG.md": "docs", "LICENSE": "docs", "examples/*.geer": "examples"} {
 		found, err := filepath.Glob(filepath.FromSlash(from))
 		if err != nil {
 			return err

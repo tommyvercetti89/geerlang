@@ -248,11 +248,12 @@ go run ./pack linux                                # dist/geer-<version>-linux.t
 | `bin/` | `geer`, the only folder on the PATH |
 | `engine/` | Go: `go`, `compile`, `link`, `asm`, and the source of the packages that `rt/` and `go.` use, for the three systems of `--for` |
 | `ide/` | Multi IDE, only when `--ide` is given |
-| `docs/`, `examples/` | for people |
+| `docs/`, `examples/` | for people, with Geer's license in `docs/` |
 
 - `own_go` in `toolchain.go` looks for `../engine` next to `bin/`. With it, Geer ignores every other Go and its settings, and keeps Go's cache in Geer's own cache folder.
 - A new package in `rt/` needs no change here: `pack` asks `go list` what is needed. The packages behind `go.` come from `golib.gz`, and `pack` refuses a list that was made with another Go.
 - `pack/windows.nsi` deletes only what it can name, and folders called `engine`. Keep it that way: people install into strange places.
+- Geer's own `LICENSE` is BSD 3-Clause, the owner's choice. Code from other projects may only come in when its license fits, and its text goes into `third_party/`.
 - The packed Go keeps its `LICENSE` and `PATENTS` files. That is a condition of its license. `golib.gz` holds sentences from Go's documentation, so `third_party/go/LICENSE` stays in the repository for the same reason.
 - The icon comes from `logo.svg`: `pack/geer.ico`, then `x86_64-w64-mingw32-windres -i geer.rc -O coff -o ../icon_windows_amd64.syso` inside `pack/`.
 

@@ -120,6 +120,8 @@ Multi IDE colors Geer, runs it with F5, marks mistakes while you type and builds
 
 Geer is version 0.5. Tasks take turns, so waiting happens side by side but calculations don't. It has no classes, no packages from other people and no graphics. Go's library comes along, except for channels and pointers to plain values.
 
-## Third-party texts
+## License
+
+Geer is under the [BSD 3-Clause License](LICENSE), the same kind that Go uses.
 
 `golib.gz` lists the names in Go's standard library with the first sentence of their documentation. Those texts are copyright of The Go Authors, under the license in [third_party/go/LICENSE](third_party/go/LICENSE).

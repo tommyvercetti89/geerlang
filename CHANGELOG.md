@@ -18,6 +18,7 @@ Changed
 - The installers carry the source of all packages that `go.` offers, so they are bigger.
 
 For the public repository
+- A license: BSD 3-Clause, the same kind that Go uses. It lies in `docs/` of the installers too.
 - `.gitattributes`, so that a clone on Windows keeps the line endings that `install.sh` needs.
 - The license of Go, because `golib.gz` holds sentences from Go's documentation.
 - The lessons use Ada in every example.
