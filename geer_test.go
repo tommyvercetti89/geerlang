@@ -332,6 +332,7 @@ func TestFailures(t *testing.T) {
 	bin := geer(t)
 	cases := []struct{ src, want string }{
 		{"xs = [1, 2, 3]\nprint(1)\nprint(xs[5])", "1\nLine 3: this list has 3 items, but you asked for number 5."},
+		{"fn twice(x): return 2 * x\nr = none\nr = {f: twice}\nr = none\nprint(r.f(4))", "Line 5: r is none here"},
 		{"x = 5\ny = 0\nprint(x / y)", "Line 3: this divides by zero."},
 		{"x = 9223372036854775807\nx += 1", "Line 2: this number got too big."},
 		{"x = 9223372036854775807\nx = x * 3", "Line 2: this number got too big."},

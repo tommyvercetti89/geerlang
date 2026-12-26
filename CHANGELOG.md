@@ -17,6 +17,9 @@ Changed
 - `s += "x"` in a loop no longer copies the whole text every time. 200 000 rounds went from 1.6 seconds to 3 thousandths of a second. The same goes for bytes, and for texts in records and maps.
 - The installers carry the source of all packages that `go.` offers, so they are bigger.
 
+Fixed
+- A named Geer function in a record field can now be called directly, just like a Go function in a field. A declared function of the same field name still wins. The receiver is evaluated before the arguments.
+
 For the public repository
 - A license: BSD 3-Clause, the same kind that Go uses. It lies in `docs/` of the installers too.
 - `.gitattributes`, so that a clone on Windows keeps the line endings that `install.sh` needs.

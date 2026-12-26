@@ -52,7 +52,7 @@ age = int(input("Age: ")) or 0
 ```
 
 - Types are inferred, never written. A name keeps one type.
-- `f(x, y)` and `x.f(y)` are the same call.
+- `f(x, y)` and `x.f(y)` are the same call. A record can also hold a named function: `r.f(y)` calls that field without passing the record, unless a function named `f` is declared in the file.
 - `a..b` includes both ends. Indexes start at 0, `-1` is the last.
 - `{name: 1}` is a record with fixed fields, `{"name": 1}` is a map.
 - `or` between true/false values is logic. After anything else it catches a failure or none.
@@ -213,7 +213,7 @@ After a deliberate change of output: `geer run tests/x.geer > tests/x.out`, and 
 - Calculations don't run in parallel (section 6).
 - A list keeps the type of its first items: `[1, 2].append(2.5)` is refused. Names and record fields adapt, lists don't yet.
 - `text.upper` and `lower` use general rules, so Turkish `i` becomes `I`.
-- A function fits in a list (`fs = [f]`, `fs[0](1)`) but shows as `?` when printed. In a record field it can't be called.
+- A function fits in a list (`fs = [f]`, `fs[0](1)`) but shows as `?` when printed.
 - `go.` has no channels, no pointers to plain values and no types with parameters. Functions that need one say so. `geer lib` lists them at the end of a package.
 - A Go function that takes two results back from a function (`bufio.SplitFunc`) only accepts a function of Go.
 - The texts in `geer lib` are Go's own and in English only.
