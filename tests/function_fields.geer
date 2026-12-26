@@ -1,0 +1,34 @@
+fn twice(x): return x * 2
+r = {f: twice}
+print(r.f(4))
+print(({f: twice}).f(4))
+print(r.f(2.5))
+print([1, 2].map(fn(n): r.f(n)))
+
+fn plus(x, amount = 3): return x + amount
+nested = {inner: {apply: plus}}
+print(nested.inner.apply(7), nested.inner.apply(7, 9))
+
+fn choose():
+    print("choose")
+    return r
+fn argument():
+    print("argument")
+    return 5
+print(choose().f(argument()))
+
+# The field's function also works when it returns nothing.
+fn announce(x): print(x)
+actions = {say: announce}
+actions.say("hello")
+
+# An existing named function still wins over a record field of the same name.
+fn increase(rec, x): return rec.n + x
+s = {increase: twice, n: 10}
+print(s.increase(4))
+
+# Built-in UFCS and Go-function fields are still available.
+print([1, 2].len())
+pair = go.context.WithCancel(go.context.Background())
+pair.cancel()
+print(pair.ctx.Err() or "-")

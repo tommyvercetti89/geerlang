@@ -45,7 +45,8 @@ type call_info struct {
 	args   []expr
 	backs  map[int]*version // functions handed to a built-in
 	result *typ
-	native *go_use // something from Go's library
+	native *go_use     // something from Go's library
+	field  *field_expr // receiver of a call to a Geer function in a record
 }
 
 // flow tracks which names surely have a value at this point.
@@ -1515,6 +1516,12 @@ func (c *checker) call(x *call_expr) *typ {
 			}
 		}
 		if n := t.field(callee.name); t.kind == k_record && n >= 0 && c.file().fns[callee.name] == nil {
+			if is_kind(t.args[n], k_fn) {
+				fn := real(c.value(callee)).fn
+				result := c.user_call(x, fn, x.args)
+				c.v.calls[x].field = callee
+				return result
+			}
 			if u := c.go_kept(callee); u != nil {
 				return c.go_function(x, u)
 			}

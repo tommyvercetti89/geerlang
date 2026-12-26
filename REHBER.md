@@ -148,7 +148,7 @@ print(people.sort(by_age))
 ```
 
 - Tip yazmazsın. Aynı fonksiyon tam sayıyla da ondalıklıyla da çalışır.
-- `f(x, y)` ile `x.f(y)` aynı şeydir. Kendi fonksiyonların da nokta ile çağrılır.
+- `f(x, y)` ile `x.f(y)` aynı şeydir. Kendi fonksiyonların da nokta ile çağrılır. Bir kaydın alanında fonksiyon da tutulabilir: `r.f(y)`, kaydı argüman olarak vermeden alandaki fonksiyonu çağırır. Dosyada `f` adında bir fonksiyon varsa öncelik onundur.
 - Uzun zinciri alt satırlara bölebilirsin, yeter ki satır nokta ile başlasın:
 
 ```geer

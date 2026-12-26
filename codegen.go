@@ -797,7 +797,17 @@ func (w *writer) call(x *call_expr) string {
 		for i, a := range info.args {
 			parts = append(parts, w.convert(w.x(a), w.now(a), info.target.params[i], spell(a)))
 		}
-		return info.target.go_name + "(" + strings.Join(parts, ", ") + ")"
+		call := info.target.go_name + "(" + strings.Join(parts, ", ") + ")"
+		if field := info.field; field != nil {
+			// The function is known at compile time, but reading the record
+			// must still happen before evaluating the function's arguments.
+			read := "_ = (" + w.x(field.x) + ").F_" + field.name + "; "
+			if is_kind(info.result, k_none) {
+				return "func() { " + read + call + " }()"
+			}
+			return "func() " + w.go_type(info.result) + " { " + read + "return " + call + " }()"
+		}
+		return call
 	}
 	switch info.sig.name {
 	case "print":
